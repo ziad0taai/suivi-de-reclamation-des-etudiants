@@ -1,0 +1,40 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<h2>Interface Administration</h2>
+
+<table>
+<tr>
+  <th>ID</th><th>Email</th><th>Type</th><th>Contenu</th><th>Statut</th><th>Action</th>
+</tr>
+
+{% for r in reclamations %}
+<tr>
+<td>{{ r.id }}</td>
+<td>{{ r.email }}</td>
+<td>{{ r.type_etudiant }}</td>
+<td>{{ r.contenu }}</td>
+
+<td class="
+{% if r.statut == 'En attente' %}status-attente
+{% elif r.statut == 'Acceptée' %}status-acceptee
+{% else %}status-refusee{% endif %}
+">
+{{ r.statut }}
+</td>
+
+<td>
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="id" value="{{ r.id }}">
+  <select name="statut">
+    <option>En attente</option>
+    <option>Acceptée</option>
+    <option>Refusée</option>
+  </select>
+  <button>Valider</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</table>
